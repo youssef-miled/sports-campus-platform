@@ -1,0 +1,125 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Log in" id="log-in">
+    <mxGraphModel dx="1338" dy="941" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="740" background="#FFFFFF" math="0" shadow="0" adaptiveColors="none">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c6" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=50;height=24;strokeColor=#000000;fillColor=none;fontColor=#000000;fontStyle=1;" value="alt" vertex="1">
+          <mxGeometry height="345" width="1040" x="20" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="1" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=50;outlineConnect=0;size=50;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="User" vertex="1">
+          <mxGeometry height="620" width="40" x="60" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=50;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;" value="«boundary»&lt;br&gt;LoginPage" vertex="1">
+          <mxGeometry height="620" width="160" x="300" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=50;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;" value="«control»&lt;br&gt;AuthController" vertex="1">
+          <mxGeometry height="620" width="160" x="600" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=50;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;" value="«entity»&lt;br&gt;:User" vertex="1">
+          <mxGeometry height="620" width="160" x="880" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontColor=#000000;fontStyle=1;labelBackgroundColor=#FFFFFF;" value="Sequence diagram – Log in" vertex="1">
+          <mxGeometry height="30" width="700" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" edge="1" parent="1" style="html=1;endArrow=none;dashed=1;dashPattern=8 4;strokeColor=#000000;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="540" as="sourcePoint" />
+            <mxPoint x="1060" y="540" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c8" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#000000;fontStyle=0;labelBackgroundColor=#FFFFFF;" value="[user found AND hash(password) = passwordHash]" vertex="1">
+          <mxGeometry height="20" width="300" x="694" y="322" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#000000;fontStyle=0;labelBackgroundColor=#FFFFFF;" value="[else]" vertex="1">
+          <mxGeometry height="20" width="60" x="694" y="544" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="1" style="html=1;points=[];perimeter=orthogonalPerimeter;strokeColor=#000000;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="480" width="12" x="74" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="1" style="html=1;points=[];perimeter=orthogonalPerimeter;strokeColor=#000000;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="465" width="12" x="374" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="1" style="html=1;points=[];perimeter=orthogonalPerimeter;strokeColor=#000000;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="385" width="12" x="674" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="1" style="html=1;points=[];perimeter=orthogonalPerimeter;strokeColor=#000000;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="30" width="12" x="680" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="1" style="html=1;points=[];perimeter=orthogonalPerimeter;strokeColor=#000000;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="40" width="12" x="954" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="1: enterCredentials(email, password)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="86" y="170" as="sourcePoint" />
+            <mxPoint x="374" y="170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c16" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="2: login(email, password)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="386" y="210" as="sourcePoint" />
+            <mxPoint x="674" y="210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c17" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="3: findByEmail(email): User">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="686" y="250" as="sourcePoint" />
+            <mxPoint x="954" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c18" edge="1" parent="1" style="html=1;endArrow=open;endFill=0;endSize=8;dashed=1;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="4: return user">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="954" y="290" as="sourcePoint" />
+            <mxPoint x="686" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c19" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="730" y="380" />
+              <mxPoint x="730" y="405" />
+            </Array>
+            <mxPoint x="686" y="380" as="sourcePoint" />
+            <mxPoint x="692" y="405" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c20" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#000000;fontStyle=0;labelBackgroundColor=#FFFFFF;" value="5: createSession(user)" vertex="1">
+          <mxGeometry height="20" width="220" x="736" y="382.5" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" edge="1" parent="1" style="html=1;endArrow=open;endFill=0;endSize=8;dashed=1;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="6: return redirect(home page of the user&#39;s role)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="674" y="470" as="sourcePoint" />
+            <mxPoint x="386" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c22" edge="1" parent="1" style="html=1;endArrow=open;endFill=0;endSize=8;dashed=1;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="7: show Player, Administrator or FBStaff home page">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="374" y="510" as="sourcePoint" />
+            <mxPoint x="86" y="510" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c23" edge="1" parent="1" style="html=1;endArrow=open;endFill=0;endSize=8;dashed=1;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="8: return error(&quot;Invalid email or password&quot;)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="674" y="590" as="sourcePoint" />
+            <mxPoint x="386" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c24" edge="1" parent="1" style="html=1;endArrow=open;endFill=0;endSize=8;dashed=1;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="9: show error">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="374" y="630" as="sourcePoint" />
+            <mxPoint x="86" y="630" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c25" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;align=left;spacingLeft=8;spacingRight=10;fontSize=11;" value="The password is never stored or compared in clear text: only its hash (NFR2)" vertex="1">
+          <mxGeometry height="64" width="220" x="1090" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" edge="1" parent="1" style="html=1;endArrow=none;dashed=1;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="994" y="332" as="sourcePoint" />
+            <mxPoint x="1090" y="332" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
