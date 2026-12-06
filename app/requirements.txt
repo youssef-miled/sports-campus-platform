@@ -1,0 +1,4 @@
+Django>=5.0,<5.3
+gunicorn>=22.0
+# Only needed when you run with PostgreSQL (deployment):
+# psycopg[binary]>=3.1

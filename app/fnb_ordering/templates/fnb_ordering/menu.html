@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Order food{% endblock %}
+{% block content %}
+<h2>Cafeteria pre-order</h2>
+<form method="post">{% csrf_token %}
+  <table class="table bg-white align-middle">
+    <thead><tr><th>Item</th><th>Category</th><th>Price (TND)</th><th>In stock</th><th style="width:120px">Quantity</th></tr></thead>
+    <tbody>
+    {% for item in items %}
+      <tr><td>{{ item.name }}</td><td>{{ item.get_category_display }}</td><td>{{ item.price_tnd|floatformat:3 }}</td>
+          <td>{{ item.stock }}</td>
+          <td><input class="form-control" type="number" min="0" max="{{ item.stock }}" value="0" name="qty_{{ item.pk }}"></td></tr>
+    {% empty %}<tr><td colspan="5" class="text-muted">The menu is empty.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  <div class="row g-2 align-items-end">
+    <div class="col-md-4"><label class="form-label">Pickup time</label>
+      <input class="form-control" type="datetime-local" name="pickup_time" required></div>
+    <div class="col-auto"><button class="btn btn-success">Place order</button></div>
+  </div>
+</form>
+{% endblock %}

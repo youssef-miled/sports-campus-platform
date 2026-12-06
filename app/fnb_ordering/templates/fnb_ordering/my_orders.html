@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}My orders{% endblock %}
+{% block content %}
+<h2>My orders</h2>
+{% for order in orders %}
+<div class="card mb-3"><div class="card-body">
+  <div class="d-flex justify-content-between">
+    <strong>{{ order.order_number }}</strong>
+    <span class="badge bg-success">{{ order.get_status_display }}</span></div>
+  <div class="text-muted">Pickup {{ order.pickup_time|date:"Y-m-d H:i" }}</div>
+  <ul class="mb-1">{% for i in order.items.all %}<li>{{ i.quantity }} x {{ i.menu_item.name }} ({{ i.subtotal|floatformat:3 }} TND)</li>{% endfor %}</ul>
+  <strong>Total {{ order.total_tnd|floatformat:3 }} TND</strong>
+</div></div>
+{% empty %}<p class="text-muted">No order yet.</p>{% endfor %}
+{% endblock %}

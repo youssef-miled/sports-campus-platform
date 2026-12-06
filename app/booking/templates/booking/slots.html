@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Book a court{% endblock %}
+{% block content %}
+<h2>Book a court</h2>
+<form method="get" class="row g-2 mb-4">
+  <div class="col-md-4"><select class="form-select" name="court">
+    {% for c in courts %}<option value="{{ c.pk }}" {% if c.pk == court_id %}selected{% endif %}>{{ c.name }} ({{ c.get_sport_display }})</option>{% endfor %}
+  </select></div>
+  <div class="col-md-3"><input class="form-control" type="date" name="date" value="{{ day|date:'Y-m-d' }}"></div>
+  <div class="col-auto"><button class="btn btn-success">Show slots</button></div>
+</form>
+<table class="table bg-white align-middle">
+  <thead><tr><th>Start</th><th>Duration</th><th>Price (TND)</th><th></th></tr></thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      <td>{{ row.slot.start_time|time:"H:i" }}</td>
+      <td>{{ row.slot.duration_minutes }} min</td>
+      <td>{{ row.price|floatformat:3 }}</td>
+      <td>{% if row.available %}
+        <form method="post" action="{% url 'booking:book' row.slot.pk %}">{% csrf_token %}
+          <input type="hidden" name="court" value="{{ court_id }}"><input type="hidden" name="date" value="{{ day|date:'Y-m-d' }}">
+          <button class="btn btn-sm btn-success">Book</button></form>
+        {% else %}<span class="badge bg-secondary">Not available</span>{% endif %}</td>
+    </tr>
+  {% empty %}<tr><td colspan="4" class="text-muted">No slot for this court and date.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

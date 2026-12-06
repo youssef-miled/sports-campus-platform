@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2>Dashboard</h2>
+<form method="get" class="row g-2 mb-4">
+  <div class="col-md-3"><input class="form-control" type="date" name="start" value="{{ start|date:'Y-m-d' }}"></div>
+  <div class="col-md-3"><input class="form-control" type="date" name="end" value="{{ end|date:'Y-m-d' }}"></div>
+  <div class="col-auto"><button class="btn btn-success">Update</button></div>
+</form>
+
+<h5>Revenue (TND)</h5>
+<table class="table bg-white" style="max-width:480px">
+  {% for sport, amount in revenue.by_sport.items %}<tr><td>Bookings - {{ sport }}</td><td class="text-end">{{ amount|floatformat:3 }}</td></tr>{% endfor %}
+  <tr><td>Bookings total</td><td class="text-end">{{ revenue.bookings_total|floatformat:3 }}</td></tr>
+  <tr><td>Cafeteria (F&amp;B)</td><td class="text-end">{{ revenue.fnb_total|floatformat:3 }}</td></tr>
+  <tr class="table-success"><th>Total</th><th class="text-end">{{ revenue.total|floatformat:3 }}</th></tr>
+</table>
+
+<h5 class="mt-4">Peak hour utilization</h5>
+<table class="table bg-white align-middle" style="max-width:640px">
+  <thead><tr><th>Hour</th><th>Booked / offered</th><th style="width:50%">Utilization</th></tr></thead>
+  <tbody>
+  {% for h in hours %}
+    <tr><td>{{ h.hour }} {% if h.is_peak %}<span class="badge bg-danger">peak</span>{% endif %}</td>
+        <td>{{ h.booked }} / {{ h.total }}</td>
+        <td><div class="progress"><div class="progress-bar bg-success" style="width: {{ h.utilization }}%">{{ h.utilization }}%</div></div></td></tr>
+  {% empty %}<tr><td colspan="3" class="text-muted">No slot in this period.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

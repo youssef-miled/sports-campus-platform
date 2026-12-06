@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Maintenance{% endblock %}
+{% block content %}
+<h2>Maintenance logs</h2>
+<form method="post" class="row g-2 mb-4">{% csrf_token %}
+  <div class="col-md-3"><select class="form-select" name="court">
+    {% for c in courts %}<option value="{{ c.pk }}">{{ c.name }}{% if not c.is_active %} (closed){% endif %}</option>{% endfor %}</select></div>
+  <div class="col-md-4"><input class="form-control" name="description" placeholder="Problem or repair" required></div>
+  <div class="col-auto form-check pt-2"><input class="form-check-input" type="checkbox" name="close_court" id="close">
+    <label class="form-check-label" for="close">Close the court</label></div>
+  <div class="col-auto"><button class="btn btn-success">Record</button></div>
+</form>
+<table class="table bg-white align-middle">
+  <thead><tr><th>Date</th><th>Court</th><th>Description</th><th>By</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for log in logs %}
+    <tr><td>{{ log.date }}</td><td>{{ log.court.name }}</td><td>{{ log.description }}</td><td>{{ log.recorded_by.name }}</td>
+        <td><form method="post" action="{% url 'administration:update_status' log.pk %}" class="d-flex gap-2">{% csrf_token %}
+          <select class="form-select form-select-sm" name="status">
+            {% for value, label in statuses %}<option value="{{ value }}" {% if value == log.status %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+          <button class="btn btn-sm btn-outline-success">Save</button></form></td></tr>
+  {% empty %}<tr><td colspan="5" class="text-muted">No log yet.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

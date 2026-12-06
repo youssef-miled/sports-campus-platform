@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Orders to prepare{% endblock %}
+{% block content %}
+<h2>Orders to prepare</h2>
+<table class="table bg-white align-middle">
+  <thead><tr><th>Order</th><th>Player</th><th>Pickup</th><th>Items</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for order in orders %}
+    <tr><td>{{ order.order_number }}</td><td>{{ order.player.name }}</td><td>{{ order.pickup_time|date:"H:i" }}</td>
+        <td>{% for i in order.items.all %}{{ i.quantity }} x {{ i.menu_item.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+        <td><span class="badge bg-info text-dark">{{ order.get_status_display }}</span></td>
+        <td><form method="post" action="{% url 'fnb:advance' order.pk %}">{% csrf_token %}
+          <button class="btn btn-sm btn-success">Next step</button></form></td></tr>
+  {% empty %}<tr><td colspan="6" class="text-muted">No order waiting.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

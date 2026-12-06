@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Find players{% endblock %}
+{% block content %}
+<h2>Find players</h2>
+
+<h5 class="mt-4">Open a lobby for one of my bookings</h5>
+{% if eligible %}
+<form method="post" action="{% url 'matchmaking:open' %}" class="row g-2 mb-4">{% csrf_token %}
+  <div class="col-md-4"><select class="form-select" name="reference">
+    {% for b in eligible %}<option value="{{ b.reference }}">{{ b.slot.court.name }} - {{ b.slot.date }} {{ b.slot.start_time|time:"H:i" }}</option>{% endfor %}
+  </select></div>
+  <div class="col-md-2"><input class="form-control" type="number" name="required_players" min="1" placeholder="Players missing" required></div>
+  <div class="col-md-3"><select class="form-select" name="skill_level">
+    {% for value, label in skills %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select></div>
+  <div class="col-auto"><button class="btn btn-success">Open lobby</button></div>
+</form>
+{% else %}<p class="text-muted">You need a confirmed future booking without a lobby.</p>{% endif %}
+
+<h5>Games looking for players (your sports, your level)</h5>
+<table class="table bg-white align-middle">
+  <thead><tr><th>Court</th><th>When</th><th>Level</th><th>Missing</th><th></th></tr></thead>
+  <tbody>
+  {% for row in suggested %}
+    <tr><td>{{ row.lobby.booking.slot.court.name }}</td>
+        <td>{{ row.lobby.booking.slot.date }} {{ row.lobby.booking.slot.start_time|time:"H:i" }}</td>
+        <td>{{ row.lobby.get_skill_level_display }}</td><td>{{ row.missing }}</td>
+        <td>{% if row.joined %}<span class="badge bg-success">Joined</span>{% else %}
+          <form method="post" action="{% url 'matchmaking:join' row.lobby.pk %}">{% csrf_token %}
+            <button class="btn btn-sm btn-success">Join</button></form>{% endif %}</td></tr>
+  {% empty %}<tr><td colspan="5" class="text-muted">No open lobby for you right now.</td></tr>{% endfor %}
+  </tbody>
+</table>
+
+<h5>My lobbies</h5>
+<table class="table bg-white align-middle">
+  <thead><tr><th>Court</th><th>When</th><th>Status</th><th>Players</th><th></th></tr></thead>
+  <tbody>
+  {% for lobby in mine %}
+    <tr><td>{{ lobby.booking.slot.court.name }}</td>
+        <td>{{ lobby.booking.slot.date }} {{ lobby.booking.slot.start_time|time:"H:i" }}</td>
+        <td><span class="badge bg-info text-dark">{{ lobby.get_status_display }}</span></td>
+        <td>{{ lobby.players.count }} / {{ lobby.required_players }}</td>
+        <td>{% if lobby.booking.player_id != user.pk %}
+          <form method="post" action="{% url 'matchmaking:leave' lobby.pk %}">{% csrf_token %}
+            <button class="btn btn-sm btn-outline-danger">Leave</button></form>{% else %}Organizer{% endif %}</td></tr>
+  {% empty %}<tr><td colspan="5" class="text-muted">None yet.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}
