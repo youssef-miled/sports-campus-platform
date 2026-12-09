@@ -1,148 +1,150 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Update order status" id="update-order-status">
-    <mxGraphModel dx="1468" dy="1032" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1480" pageHeight="800" background="#FFFFFF" math="0" shadow="0" adaptiveColors="none">
+    <mxGraphModel dx="1468" dy="1032" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1480" pageHeight="820" background="#FFFFFF" math="0" shadow="0" adaptiveColors="none">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="c8" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=50;height=24;strokeColor=#000000;fillColor=none;fontColor=#000000;fontStyle=1;" value="alt" vertex="1">
-          <mxGeometry height="405" width="1420" x="20" y="315" as="geometry" />
+          <mxGeometry height="435" width="1420" x="20" y="310" as="geometry" />
         </mxCell>
         <mxCell id="c2" parent="1" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=50;outlineConnect=0;size=50;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="FBStaff" vertex="1">
-          <mxGeometry height="680" width="40" x="60" y="80" as="geometry" />
+          <mxGeometry height="705" width="40" x="60" y="80" as="geometry" />
         </mxCell>
         <mxCell id="c3" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=50;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;" value="«boundary»&lt;br&gt;:StaffOrdersPage" vertex="1">
-          <mxGeometry height="680" width="160" x="280" y="80" as="geometry" />
+          <mxGeometry height="705" width="160" x="280" y="80" as="geometry" />
         </mxCell>
-        <mxCell id="c4" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=50;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;" value="«control»&lt;br&gt;:OrderController" vertex="1">
-          <mxGeometry height="680" width="160" x="540" y="80" as="geometry" />
+        <mxCell id="c4" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=50;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;" value="«control»&lt;br&gt;:OrderService" vertex="1">
+          <mxGeometry height="705" width="160" x="540" y="80" as="geometry" />
         </mxCell>
         <mxCell id="c5" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=50;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;" value="«entity»&lt;br&gt;:Order" vertex="1">
-          <mxGeometry height="680" width="160" x="780" y="80" as="geometry" />
+          <mxGeometry height="705" width="160" x="780" y="80" as="geometry" />
         </mxCell>
         <mxCell id="c6" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=50;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;" value="«control»&lt;br&gt;:NotificationService" vertex="1">
-          <mxGeometry height="680" width="160" x="1040" y="80" as="geometry" />
+          <mxGeometry height="705" width="160" x="1040" y="80" as="geometry" />
         </mxCell>
         <mxCell id="c7" parent="1" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=50;outlineConnect=0;size=50;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="Player" vertex="1">
-          <mxGeometry height="680" width="40" x="1360" y="80" as="geometry" />
+          <mxGeometry height="705" width="40" x="1360" y="80" as="geometry" />
         </mxCell>
         <mxCell id="c1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontColor=#000000;fontStyle=1;labelBackgroundColor=#FFFFFF;" value="Sequence diagram – Update order status" vertex="1">
           <mxGeometry height="30" width="700" x="20" y="20" as="geometry" />
         </mxCell>
         <mxCell id="c9" edge="1" parent="1" style="html=1;endArrow=none;dashed=1;dashPattern=8 4;strokeColor=#000000;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="20" y="600" as="sourcePoint" />
-            <mxPoint x="1440" y="600" as="targetPoint" />
+            <mxPoint x="20" y="595" as="sourcePoint" />
+            <mxPoint x="1440" y="595" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="c10" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#000000;fontStyle=0;labelBackgroundColor=#FFFFFF;" value="[status != PICKED_UP]" vertex="1">
-          <mxGeometry height="20" width="200" x="634" y="322" as="geometry" />
+          <mxGeometry height="20" width="200" x="874" y="317" as="geometry" />
         </mxCell>
         <mxCell id="c11" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#000000;fontStyle=0;labelBackgroundColor=#FFFFFF;" value="[else: order already picked up]" vertex="1">
-          <mxGeometry height="20" width="240" x="634" y="604" as="geometry" />
+          <mxGeometry height="20" width="240" x="874" y="599" as="geometry" />
         </mxCell>
         <mxCell id="c12" parent="1" style="html=1;points=[];perimeter=orthogonalPerimeter;strokeColor=#000000;fillColor=#FFFFFF;" value="" vertex="1">
-          <mxGeometry height="540" width="12" x="74" y="160" as="geometry" />
+          <mxGeometry height="570" width="12" x="74" y="160" as="geometry" />
         </mxCell>
         <mxCell id="c13" parent="1" style="html=1;points=[];perimeter=orthogonalPerimeter;strokeColor=#000000;fillColor=#FFFFFF;" value="" vertex="1">
-          <mxGeometry height="525" width="12" x="354" y="170" as="geometry" />
+          <mxGeometry height="555" width="12" x="354" y="170" as="geometry" />
         </mxCell>
         <mxCell id="c14" parent="1" style="html=1;points=[];perimeter=orthogonalPerimeter;strokeColor=#000000;fillColor=#FFFFFF;" value="" vertex="1">
-          <mxGeometry height="445" width="12" x="614" y="210" as="geometry" />
-        </mxCell>
-        <mxCell id="c15" parent="1" style="html=1;points=[];perimeter=orthogonalPerimeter;strokeColor=#000000;fillColor=#FFFFFF;" value="" vertex="1">
-          <mxGeometry height="40" width="12" x="854" y="250" as="geometry" />
+          <mxGeometry height="475" width="12" x="614" y="210" as="geometry" />
         </mxCell>
         <mxCell id="c16" parent="1" style="html=1;points=[];perimeter=orthogonalPerimeter;strokeColor=#000000;fillColor=#FFFFFF;" value="" vertex="1">
-          <mxGeometry height="120" width="12" x="854" y="370" as="geometry" />
+          <mxGeometry height="350" width="12" x="854" y="290" as="geometry" />
         </mxCell>
         <mxCell id="c17" parent="1" style="html=1;points=[];perimeter=orthogonalPerimeter;strokeColor=#000000;fillColor=#FFFFFF;" value="" vertex="1">
-          <mxGeometry height="50" width="12" x="1114" y="410" as="geometry" />
+          <mxGeometry height="50" width="12" x="1114" y="405" as="geometry" />
         </mxCell>
         <mxCell id="c18" parent="1" style="html=1;points=[];perimeter=orthogonalPerimeter;strokeColor=#000000;fillColor=#FFFFFF;" value="" vertex="1">
-          <mxGeometry height="20" width="12" x="1374" y="450" as="geometry" />
+          <mxGeometry height="20" width="12" x="1374" y="445" as="geometry" />
         </mxCell>
-        <mxCell id="c19" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="1: advanceStatus(orderNumber)">
+        <mxCell id="c19" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="1: advanceStatus(orderId)">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="86" y="170" as="sourcePoint" />
             <mxPoint x="354" y="170" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="c20" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="2: updateStatus(orderNumber)">
+        <mxCell id="c20" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="2: advance(orderId)">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="366" y="210" as="sourcePoint" />
             <mxPoint x="614" y="210" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="c21" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="3: getStatus(): OrderStatus">
+        <mxCell id="c23" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="3: advanceStatus(): OrderStatus">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="626" y="250" as="sourcePoint" />
-            <mxPoint x="854" y="250" as="targetPoint" />
+            <mxPoint x="626" y="290" as="sourcePoint" />
+            <mxPoint x="854" y="290" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="c22" edge="1" parent="1" style="html=1;endArrow=open;endFill=0;endSize=8;dashed=1;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="4: return status">
+        <mxCell id="c24" edge="1" parent="1" style="html=1;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="5: update(order)">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="854" y="290" as="sourcePoint" />
-            <mxPoint x="626" y="290" as="targetPoint" />
+            <mxPoint x="872" y="405" as="sourcePoint" />
+            <mxPoint x="1114" y="405" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="c23" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="5: advanceStatus(): OrderStatus">
+        <mxCell id="c25" edge="1" parent="1" style="html=1;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="6: &quot;Order #orderNumber is now &amp;lt;newStatus&amp;gt;&quot;">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="626" y="370" as="sourcePoint" />
-            <mxPoint x="854" y="370" as="targetPoint" />
+            <mxPoint x="1126" y="445" as="sourcePoint" />
+            <mxPoint x="1374" y="445" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="c24" edge="1" parent="1" style="html=1;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="6: update(order)">
+        <mxCell id="c26" edge="1" parent="1" style="html=1;endArrow=open;endFill=0;endSize=8;dashed=1;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="7: return newStatus">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="866" y="410" as="sourcePoint" />
-            <mxPoint x="1114" y="410" as="targetPoint" />
+            <mxPoint x="854" y="485" as="sourcePoint" />
+            <mxPoint x="626" y="485" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="c25" edge="1" parent="1" style="html=1;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="7: &quot;Order #orderNumber is now&amp;lt;newStatus&amp;gt; &quot;">
+        <mxCell id="c27" edge="1" parent="1" style="html=1;endArrow=open;endFill=0;endSize=8;dashed=1;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="8: return updated order list">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1126" y="450" as="sourcePoint" />
-            <mxPoint x="1374" y="450" as="targetPoint" />
+            <mxPoint x="614" y="525" as="sourcePoint" />
+            <mxPoint x="366" y="525" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="c26" edge="1" parent="1" style="html=1;endArrow=open;endFill=0;endSize=8;dashed=1;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="8: return newStatus">
+        <mxCell id="c28" edge="1" parent="1" style="html=1;endArrow=open;endFill=0;endSize=8;dashed=1;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="9: show new status">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="854" y="490" as="sourcePoint" />
-            <mxPoint x="626" y="490" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c27" edge="1" parent="1" style="html=1;endArrow=open;endFill=0;endSize=8;dashed=1;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="9: return updated order list">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="614" y="530" as="sourcePoint" />
-            <mxPoint x="366" y="530" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="c28" edge="1" parent="1" style="html=1;endArrow=open;endFill=0;endSize=8;dashed=1;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="10: show new status">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="354" y="570" as="sourcePoint" />
-            <mxPoint x="86" y="570" as="targetPoint" />
+            <mxPoint x="354" y="565" as="sourcePoint" />
+            <mxPoint x="86" y="565" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="c29" edge="1" parent="1" style="html=1;endArrow=open;endFill=0;endSize=8;dashed=1;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="11: return error(&quot;Order already closed&quot;)">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="614" y="650" as="sourcePoint" />
-            <mxPoint x="366" y="650" as="targetPoint" />
+            <mxPoint x="614" y="680" as="sourcePoint" />
+            <mxPoint x="366" y="680" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="c30" edge="1" parent="1" style="html=1;endArrow=open;endFill=0;endSize=8;dashed=1;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="12: show error">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="354" y="690" as="sourcePoint" />
-            <mxPoint x="86" y="690" as="targetPoint" />
+            <mxPoint x="354" y="720" as="sourcePoint" />
+            <mxPoint x="86" y="720" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="c31" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;align=left;spacingLeft=8;spacingRight=10;fontSize=11;" value="Order notifies its observers when its status changes (Observer pattern)" vertex="1">
-          <mxGeometry height="52" width="225" x="880" y="330" as="geometry" />
+          <mxGeometry height="50" width="180" x="1140" y="330" as="geometry" />
         </mxCell>
         <mxCell id="c32" edge="1" parent="1" style="html=1;endArrow=none;dashed=1;strokeColor=#000000;rounded=0;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1060" y="382" as="sourcePoint" />
-            <mxPoint x="1060" y="410" as="targetPoint" />
+            <mxPoint x="1150" y="380" as="sourcePoint" />
+            <mxPoint x="1100" y="405" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-      </root>
+        <mxCell id="bNotify" parent="1" style="html=1;points=[];perimeter=orthogonalPerimeter;strokeColor=#000000;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="30" width="12" x="860" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="mNotify" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="866" y="360" as="sourcePoint" />
+            <mxPoint x="872" y="385" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="916" y="360" />
+              <mxPoint x="916" y="385" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lNotify" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="4: notify()" vertex="1">
+          <mxGeometry height="20" width="80" x="922" y="362" as="geometry" />
+        </mxCell>
+      <mxCell id="m10" edge="1" parent="1" style="html=1;endArrow=open;endFill=0;endSize=8;dashed=1;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="10: return error(&quot;Order already closed&quot;)"><mxGeometry relative="1" as="geometry"><mxPoint x="854" y="640" as="sourcePoint"/><mxPoint x="626" y="640" as="targetPoint"/></mxGeometry></mxCell>
+</root>
     </mxGraphModel>
   </diagram>
 </mxfile>
